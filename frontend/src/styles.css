@@ -1,0 +1,265 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 24px 32px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+  background: radial-gradient(circle at top left, #1d4ed8, #020617);
+}
+
+.app-title {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.app-subtitle {
+  margin: 0;
+  color: #9ca3af;
+  max-width: 720px;
+  font-size: 0.95rem;
+}
+
+.main {
+  flex: 1;
+  padding: 24px 32px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.top-row {
+  max-width: 640px;
+}
+
+.content-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .content-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dropzone-wrapper {
+  width: 100%;
+}
+
+.dropzone {
+  border: 2px dashed rgba(148, 163, 184, 0.7);
+  border-radius: 14px;
+  padding: 24px 20px;
+  background: rgba(15, 23, 42, 0.9);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.dropzone--active {
+  border-color: #3b82f6;
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5),
+    0 18px 40px rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+.dropzone--disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.dropzone-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.dropzone-subtitle {
+  margin: 0 0 4px;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.dropzone-hint {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.preview-panel,
+.result-panel {
+  border-radius: 14px;
+  background: radial-gradient(circle at top, #020617, #020617);
+  border: 1px solid rgba(31, 41, 55, 0.9);
+  padding: 16px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-image-container {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  overflow: auto;
+  border-radius: 10px;
+  background: #020617;
+}
+
+.preview-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bbox {
+  position: absolute;
+  border: 1.5px solid rgba(56, 189, 248, 0.9);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.5);
+  pointer-events: none;
+}
+
+.status-text {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.status-text--error {
+  color: #fecaca;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.label {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.value {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.value--category {
+  letter-spacing: 0.06em;
+}
+
+.result-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.section-title {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.elements-list {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.element-card {
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(31, 41, 55, 0.9);
+  padding: 8px 10px;
+}
+
+.element-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+.bbox-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.element-text {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  color: #e5e7eb;
+}
+
+.placeholder-text {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.footer {
+  padding: 10px 32px 16px;
+  border-top: 1px solid rgba(31, 41, 55, 0.9);
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.footer p {
+  margin: 0;
+}
+

@@ -1,0 +1,47 @@
+# =========================
+# Python virtual environments
+# =========================
+.venv/
+backend/.venv/
+
+# =========================
+# Python cache
+# =========================
+__pycache__/
+backend/__pycache__/
+*.pyc
+
+# =========================
+# ML model caches (auto-downloadable)
+# =========================
+.cache/
+**/.cache/
+**/huggingface/
+**/paddle/
+
+# =========================
+# Frontend (Node / Vite)
+# =========================
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+.env.*
+
+# =========================
+# IDE / OS
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# =========================
+# Archives / temp
+# =========================
+*.zip
